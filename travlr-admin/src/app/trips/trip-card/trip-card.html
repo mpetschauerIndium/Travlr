@@ -1,0 +1,47 @@
+<article class="trip-card">
+  <div class="trip-media">
+    <img
+      [src]="imageSource"
+      [alt]="trip.name"
+      loading="lazy"
+      (error)="useFallbackImage($event)"
+    >
+  </div>
+
+  <div class="trip-body">
+    <div class="trip-heading">
+      <h2>{{ trip.name }}</h2>
+      <span>{{ trip.code }}</span>
+    </div>
+
+    <p class="trip-description">{{ trip.description }}</p>
+
+    <dl class="trip-meta">
+      <div>
+        <dt>Resort</dt>
+        <dd>{{ trip.resort }}</dd>
+      </div>
+      <div>
+        <dt>Length</dt>
+        <dd>{{ trip.length }} days</dd>
+      </div>
+      <div>
+        <dt>Start</dt>
+        <dd>{{ trip.start | date: 'longDate' }}</dd>
+      </div>
+      <div>
+        <dt>Price</dt>
+        <dd>{{ trip.perPerson | currency }}</dd>
+      </div>
+    </dl>
+
+    <div *ngIf="showActions" class="trip-actions">
+      <button class="secondary-button" type="button" (click)="onEdit()" [attr.aria-label]="'Edit ' + trip.name">
+        Edit
+      </button>
+      <button class="danger-button" type="button" (click)="onDelete()" [attr.aria-label]="'Delete ' + trip.name">
+        Delete
+      </button>
+    </div>
+  </div>
+</article>

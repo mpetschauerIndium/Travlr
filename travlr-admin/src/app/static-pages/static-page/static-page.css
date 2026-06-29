@@ -1,0 +1,60 @@
+.static-page {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.page-header {
+  border-left: 4px solid var(--color-primary);
+  padding-left: clamp(1rem, 3vw, 1.5rem);
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.intro {
+  color: var(--color-muted);
+  margin-bottom: 0;
+  max-width: 48rem;
+}
+
+.feature-grid {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  margin: 0;
+}
+
+.feature-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  overflow: hidden;
+}
+
+.feature-card img {
+  aspect-ratio: 16 / 10;
+  background: var(--color-surface-muted);
+  object-fit: cover;
+  width: 100%;
+}
+
+.feature-body {
+  padding: 1.15rem;
+}
+
+.feature-body h2 {
+  margin-bottom: 0.5rem;
+}
+
+.feature-body p {
+  color: var(--color-muted);
+  margin-bottom: 0;
+}

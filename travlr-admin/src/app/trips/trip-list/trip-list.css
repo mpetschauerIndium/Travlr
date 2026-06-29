@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+
+.page-header {
+  align-items: flex-end;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1.35rem;
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.page-summary {
+  color: var(--color-muted);
+  margin-bottom: 0.65rem;
+  max-width: 46rem;
+}
+
+.trip-count {
+  color: var(--color-primary-dark);
+  font-size: 0.9rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.add-trip-button {
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.18);
+  flex: 0 0 auto;
+}
+
+.trip-grid {
+  display: grid;
+  gap: 1.15rem;
+}
+
+@media (max-width: 720px) {
+  .page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page-header button {
+    width: 100%;
+  }
+}

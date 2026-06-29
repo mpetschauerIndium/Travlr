@@ -1,13 +1,16 @@
 const { verifyToken } = require('../utils/token');
 
-const auth = (req, res, next) => {
-  const authHeader = req.headers.authorization;
+const getBearerToken = (authHeader = '') => {
+  const [scheme, token, extra] = authHeader.trim().split(/\s+/);
+  return !extra && scheme === 'Bearer' && token ? token : '';
+};
 
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+const auth = (req, res, next) => {
+  const token = getBearerToken(req.headers.authorization);
+
+  if (!token) {
     return res.status(401).json({ message: 'Authorization token required' });
   }
-
-  const token = authHeader.split(' ')[1];
 
   try {
     req.auth = verifyToken(token);

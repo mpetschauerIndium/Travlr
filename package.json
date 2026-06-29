@@ -1,16 +1,21 @@
 {
   "name": "cs465",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "check:server": "node --check app.js && node --check app_api/routes/index.js && node --check app_api/controllers/authentication.js && node --check app_api/controllers/trips.js && node --check app_api/models/db.js && node --check app_api/models/trips.js && node --check app_api/models/users.js && node --check app_api/services/auth.service.js && node --check app_api/services/trip.service.js && node --check app_api/middleware/auth.js && node --check app_api/utils/app-error.js && node --check app_api/utils/auth-payload.js && node --check app_api/utils/auth-rules.js && node --check app_api/utils/http.js && node --check app_api/utils/pagination.js && node --check app_api/utils/token.js && node --check app_api/utils/trip-code.js && node --check app_api/utils/trip-identity.js && node --check app_api/utils/trip-payload.js && node --check app_api/utils/trip-rules.js && node --check app_api/utils/validation.js && node --check app_server/controllers/main.js && node --check app_server/routes/index.js",
+    "test:api": "node --test test/api.test.js test/validation.test.js",
+    "test": "npm run check:server && npm run test:api && npm --prefix travlr-admin run build"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "cors": "^2.8.6",
     "express": "^5.2.1",
-    "mongoose": "^8.19.1"
+    "hbs": "^4.2.1",
+    "mongoose": "^8.23.1"
   }
 }

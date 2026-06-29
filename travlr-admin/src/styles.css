@@ -1,1 +1,211 @@
-@import url('./legacy-travlr.css');
+/* Global design system for the Angular admin application. */
+:root {
+  --color-bg: #f5f7f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef5f3;
+  --color-border: #d7e0df;
+  --color-border-strong: #aebfbd;
+  --color-text: #253238;
+  --color-muted: #66777b;
+  --color-primary: #0f766e;
+  --color-primary-dark: #0b5f59;
+  --color-info: #2563eb;
+  --color-coral: #dc2626;
+  --color-accent: #d97706;
+  --color-danger: #b42318;
+  --color-danger-bg: #fff1f0;
+  --color-success-bg: #eaf7ef;
+  --shadow-card: 0 12px 34px rgba(37, 50, 56, 0.1);
+  --radius: 8px;
+  --space-page: clamp(1rem, 3vw, 2rem);
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.12), transparent 28rem),
+    linear-gradient(180deg, rgba(15, 118, 110, 0.1), rgba(245, 247, 248, 0) 260px),
+    var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  min-width: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  align-items: center;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.65rem 1rem;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(217, 119, 6, 0.35);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.05;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  line-height: 1.2;
+}
+
+p {
+  line-height: 1.65;
+}
+
+label {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+input,
+textarea,
+select {
+  background: #ffffff;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  min-height: 2.75rem;
+  padding: 0.7rem 0.8rem;
+  width: 100%;
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.alert,
+.notice,
+.empty-state {
+  border-radius: var(--radius);
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+}
+
+.alert {
+  background: var(--color-danger-bg);
+  border: 1px solid rgba(180, 35, 24, 0.28);
+  color: var(--color-danger);
+}
+
+.notice,
+.empty-state {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.secondary-button {
+  background: #ffffff;
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.danger-button {
+  background: #ffffff;
+  border-color: rgba(180, 35, 24, 0.35);
+  color: var(--color-danger);
+}
+
+.danger-button:hover:not(:disabled) {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

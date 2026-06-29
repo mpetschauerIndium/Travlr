@@ -1,89 +1,109 @@
-const Trip = require('../models/trips');
+const tripService = require('../services/trip.service');
+const { notFound } = require('../utils/app-error');
+const { sendJson, sendError } = require('../utils/http');
+const { parsePagination, setPaginationHeaders } = require('../utils/pagination');
+const { normalizeTripIdentifier } = require('../utils/trip-identity');
+const { buildTripPayload, validateTripPayload } = require('../utils/trip-payload');
 
-const sendJSONresponse = (res, status, content) => {
-  res.status(status).json(content);
+const fallbackTripImage = 'assets/images/reef1.jpg';
+
+const serializeTrip = (trip) => {
+  const rawTrip = typeof trip.toObject === 'function' ? trip.toObject() : trip;
+  const id = rawTrip._id?.toString() ?? '';
+  const startDate = rawTrip.start ? new Date(rawTrip.start) : null;
+
+  return {
+    _id: id,
+    name: rawTrip.name || 'Untitled Trip',
+    code: rawTrip.code || id,
+    length: Number(rawTrip.length ?? 1),
+    start: startDate && !Number.isNaN(startDate.getTime()) ? startDate.toISOString() : '',
+    resort: rawTrip.resort || 'Unassigned Resort',
+    perPerson: Number(rawTrip.perPerson ?? 0),
+    image: rawTrip.image || fallbackTripImage,
+    description: rawTrip.description || '',
+  };
 };
 
-const readTrips = async (_req, res) => {
+const readTrips = async (req, res) => {
   try {
-    const trips = await Trip.find({});
-    return sendJSONresponse(res, 200, trips);
+    const pagination = parsePagination(req.query);
+    const { trips, pagination: metadata } = await tripService.listTrips({
+      includePagination: true,
+      lean: true,
+      pagination,
+    });
+
+    setPaginationHeaders(res, metadata);
+    console.log(`[trips] read ${trips.length} trips`);
+    return sendJson(res, 200, trips.map(serializeTrip));
   } catch (err) {
-    return sendJSONresponse(res, 500, err);
+    console.error('[trips] read failed:', err.message);
+    return sendError(res, err, 500, 'Unable to read trips');
   }
 };
 
 const readTrip = async (req, res) => {
   try {
-    const trip = await Trip.findOne({ code: req.params.tripCode });
+    const tripIdentifier = normalizeTripIdentifier(req.params.tripCode);
+    const trip = await tripService.findTripByIdentifier(tripIdentifier, { lean: true });
 
     if (!trip) {
-      return sendJSONresponse(res, 404, { message: 'tripCode not found' });
+      throw notFound('tripCode not found');
     }
 
-    return sendJSONresponse(res, 200, trip);
+    return sendJson(res, 200, serializeTrip(trip));
   } catch (err) {
-    return sendJSONresponse(res, 500, err);
+    console.error(`[trips] read failed code=${req.params.tripCode}:`, err.message);
+    return sendError(res, err, 500, 'Unable to read trip');
   }
 };
 
 const createTrip = async (req, res) => {
   try {
-    const trip = await Trip.create({
-      name: req.body.name,
-      code: req.body.code,
-      length: req.body.length,
-      start: req.body.start,
-      resort: req.body.resort,
-      perPerson: req.body.perPerson,
-      image: req.body.image,
-      description: req.body.description,
-    });
+    const payload = buildTripPayload(req.body);
+    validateTripPayload(payload);
 
-    return sendJSONresponse(res, 201, trip);
+    const trip = await tripService.createTrip(payload);
+    return sendJson(res, 201, serializeTrip(trip));
   } catch (err) {
-    return sendJSONresponse(res, 400, err);
+    console.error('[trips] create failed:', err.message);
+    return sendError(res, err, 500, 'Unable to create trip');
   }
 };
 
 const updateTrip = async (req, res) => {
   try {
-    const trip = await Trip.findOneAndUpdate(
-      { code: req.params.tripCode },
-      {
-        name: req.body.name,
-        code: req.body.code,
-        length: req.body.length,
-        start: req.body.start,
-        resort: req.body.resort,
-        perPerson: req.body.perPerson,
-        image: req.body.image,
-        description: req.body.description,
-      },
-      { new: true, runValidators: true }
-    );
+    const tripIdentifier = normalizeTripIdentifier(req.params.tripCode);
+    const payload = buildTripPayload(req.body);
+    validateTripPayload(payload);
+
+    const trip = await tripService.updateTripByCode(tripIdentifier, payload);
 
     if (!trip) {
-      return sendJSONresponse(res, 404, { message: 'tripCode not found' });
+      throw notFound('tripCode not found');
     }
 
-    return sendJSONresponse(res, 200, trip);
+    return sendJson(res, 200, serializeTrip(trip));
   } catch (err) {
-    return sendJSONresponse(res, 400, err);
+    console.error(`[trips] update failed code=${req.params.tripCode}:`, err.message);
+    return sendError(res, err, 500, 'Unable to update trip');
   }
 };
 
 const deleteTrip = async (req, res) => {
   try {
-    const trip = await Trip.findOneAndDelete({ code: req.params.tripCode });
+    const tripIdentifier = normalizeTripIdentifier(req.params.tripCode);
+    const trip = await tripService.deleteTripByCode(tripIdentifier);
 
     if (!trip) {
-      return sendJSONresponse(res, 404, { message: 'tripCode not found' });
+      throw notFound('tripCode not found');
     }
 
-    return sendJSONresponse(res, 204, null);
+    return sendJson(res, 204);
   } catch (err) {
-    return sendJSONresponse(res, 500, err);
+    console.error(`[trips] delete failed code=${req.params.tripCode}:`, err.message);
+    return sendError(res, err, 500, 'Unable to delete trip');
   }
 };
 

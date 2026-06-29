@@ -1,0 +1,51 @@
+<section class="home-page">
+  <section class="home-hero" aria-labelledby="home-title">
+    <img class="hero-image" src="assets/images/kayak.jpg" alt="" aria-hidden="true">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="eyebrow">Travlr Getaways Admin</p>
+      <h1 id="home-title">Welcome, administrators.</h1>
+      <p>
+        Manage the travel content and trip inventory that keep Travlr Getaways resort packages
+        organized, current, and ready for guests.
+      </p>
+      <div class="hero-actions" aria-label="Primary admin actions">
+        <a class="action primary-action" routerLink="/trips">View Trips</a>
+        <a class="action secondary-action" routerLink="/about">Review Amenities</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-intro" aria-labelledby="admin-intro-title">
+    <div>
+      <p class="eyebrow">Admin Workspace</p>
+      <h2 id="admin-intro-title">A focused console for travel content management.</h2>
+    </div>
+    <p>
+      Use this application to review destination packages, maintain trip records, and keep the
+      supporting resort content aligned with the Travlr Getaways brand.
+    </p>
+  </section>
+
+  <section class="summary-section" aria-labelledby="summary-title">
+    <header class="section-header">
+      <p class="eyebrow">Management Areas</p>
+      <h2 id="summary-title">Quick access to the content administrators maintain</h2>
+    </header>
+
+    <div class="summary-grid">
+      <a
+        class="summary-card"
+        *ngFor="let card of summaryCards"
+        [routerLink]="card.route"
+        [style.--card-accent]="card.accent"
+      >
+        <img [src]="card.image" [alt]="card.imageAlt" loading="lazy">
+        <span class="card-kicker">Manage</span>
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.description }}</p>
+      </a>
+    </div>
+  </section>
+</section>

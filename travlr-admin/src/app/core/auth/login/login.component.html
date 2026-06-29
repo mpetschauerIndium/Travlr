@@ -1,0 +1,27 @@
+<section class="login-panel">
+  <h1>Admin Login</h1>
+  <p *ngIf="errorMessage" class="alert" role="alert">{{ errorMessage }}</p>
+
+  <form #loginForm="ngForm" class="login-form" (ngSubmit)="onSubmit(loginForm)">
+    <div class="form-field">
+      <label for="username">Username</label>
+      <input id="username" name="username" [(ngModel)]="credentials.username" required autocomplete="username">
+    </div>
+
+    <div class="form-field">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        [(ngModel)]="credentials.password"
+        required
+        autocomplete="current-password"
+      >
+    </div>
+
+    <button type="submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Logging In...' : 'Log In' }}
+    </button>
+  </form>
+</section>

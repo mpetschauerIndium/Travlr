@@ -1,4 +1,4 @@
-const Trip = require('../../app_api/models/trips');
+const tripService = require('../../app_api/services/trip.service');
 
 const home = (req, res) => {
   res.render('index', { title: 'Home' });
@@ -14,7 +14,7 @@ const contact = (req, res) => {
 
 const travel = async (req, res) => {
   try {
-    const trips = await Trip.find({}).lean();
+    const trips = await tripService.listTrips({ lean: true });
 
     res.render('travel', {
       title: 'Travel',

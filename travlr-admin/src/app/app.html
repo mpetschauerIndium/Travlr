@@ -1,53 +1,51 @@
-<div id="background">
-  <div id="page">
-    <div id="header">
-      <div id="logo">
-        <a routerLink="/"><img src="assets/images/logo.png" alt="LOGO" height="100" width="200" /></a>
-      </div>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
-      <div id="navigation">
-        <ul>
-          <li
-            *ngFor="let link of topNavLinks"
-            routerLinkActive="selected"
-            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
-          >
-            <a [routerLink]="link.path">{{ link.label }}</a>
-          </li>
-          <li *ngIf="!isLoggedIn()" routerLinkActive="selected">
-            <a routerLink="/login">Log In</a>
-          </li>
-          <li *ngIf="isLoggedIn()">
-            <a href="#" (click)="logout(); $event.preventDefault()">Log Out</a>
-          </li>
-        </ul>
-      </div>
-    </div>
+<div class="app-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" routerLink="/" aria-label="Travlr Getaways admin home">
+        <img class="brand-logo" src="assets/images/logo.png" alt="Travlr Getaways" width="200" height="100">
+        <span class="brand-name">Admin</span>
+      </a>
 
-    <div id="contents">
-      <div class="box">
-        <div>
-          <div class="body">
-            <router-outlet></router-outlet>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="footer">
-    <div>
-      <ul class="navigation">
-        <li
+      <nav class="site-nav" aria-label="Primary">
+        <a
           *ngFor="let link of topNavLinks"
+          class="nav-link"
+          [routerLink]="link.path"
           routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          [routerLinkActiveOptions]="{ exact: link.exact ?? false }"
+          ariaCurrentWhenActive="page"
         >
-          <a [routerLink]="link.path">{{ link.label }}</a>
-        </li>
-      </ul>
-    </div>
+          {{ link.label }}
+        </a>
 
-    <p>© 2026 by Travlr Getaways. All Rights Reserved</p>
-  </div>
+        <button *ngIf="isLoggedIn; else loginLink" class="nav-link nav-button" type="button" (click)="logout()">
+          Log Out
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-content" tabindex="-1">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Footer">
+      <a *ngFor="let link of topNavLinks" [routerLink]="link.path">{{ link.label }}</a>
+    </nav>
+    <p>&copy; 2026 Travlr Getaways</p>
+  </footer>
 </div>
+
+<ng-template #loginLink>
+  <a
+    class="nav-link"
+    routerLink="/login"
+    routerLinkActive="active"
+    ariaCurrentWhenActive="page"
+  >
+    Admin Login
+  </a>
+</ng-template>

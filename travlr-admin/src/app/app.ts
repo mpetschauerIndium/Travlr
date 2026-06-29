@@ -1,7 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { AuthService } from './auth.service';
+import { AuthService } from './core/auth/auth.service';
+
+interface NavLink {
+  label: string;
+  path: string;
+  exact?: boolean;
+}
 
 @Component({
   selector: 'app-root',
@@ -14,9 +20,9 @@ export class App {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
-  readonly topNavLinks = [
-    { label: 'View Trips', path: '/' },
-    { label: 'Add Trip', path: '/add' },
+  readonly topNavLinks: NavLink[] = [
+    { label: 'Home', path: '/', exact: true },
+    { label: 'Trips', path: '/trips', exact: true },
     { label: 'Rooms', path: '/rooms' },
     { label: 'Meals', path: '/meals' },
     { label: 'News', path: '/news' },
@@ -24,7 +30,7 @@ export class App {
     { label: 'Contact', path: '/contact' },
   ];
 
-  isLoggedIn(): boolean {
+  get isLoggedIn(): boolean {
     return this.authService.isLoggedIn();
   }
 

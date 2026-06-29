@@ -1,0 +1,131 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.trip-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: minmax(13rem, 18rem) minmax(0, 1fr);
+  min-height: 15rem;
+  overflow: hidden;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.trip-card:hover {
+  border-color: rgba(15, 118, 110, 0.35);
+  transform: translateY(-2px);
+}
+
+.trip-media {
+  background: var(--color-surface-muted);
+  min-height: 100%;
+}
+
+.trip-media img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.trip-body {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.trip-heading {
+  align-items: start;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.trip-heading h2 {
+  margin-bottom: 0;
+}
+
+.trip-heading span {
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  border-radius: 999px;
+  color: var(--color-info);
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.3rem 0.55rem;
+}
+
+.trip-description {
+  color: var(--color-muted);
+  margin-bottom: 0;
+}
+
+.trip-meta {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+}
+
+.trip-meta div {
+  min-width: 0;
+}
+
+.trip-meta dt {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.trip-meta dd {
+  font-weight: 700;
+  margin: 0;
+}
+
+.trip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+@media (max-width: 860px) {
+  .trip-card {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 620px) {
+  .trip-body {
+    padding: 1rem;
+  }
+
+  .trip-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .trip-heading span {
+    width: fit-content;
+  }
+
+  .trip-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trip-actions button {
+    flex: 1 1 100%;
+  }
+}

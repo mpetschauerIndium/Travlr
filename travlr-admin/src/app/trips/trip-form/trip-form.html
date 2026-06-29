@@ -1,0 +1,58 @@
+<header class="form-header">
+  <p class="eyebrow">Trip Editor</p>
+  <h1>{{ isEditing ? 'Edit Trip' : 'Add Trip' }}</h1>
+  <p>{{ isEditing ? 'Update an existing resort package.' : 'Create a new resort package for the trip inventory.' }}</p>
+</header>
+
+<p *ngIf="errorMessage()" class="alert" role="alert">{{ errorMessage() }}</p>
+
+<form #tripForm="ngForm" class="trip-form" (ngSubmit)="saveTrip(tripForm)">
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="trip-name">Name</label>
+      <input id="trip-name" name="name" [(ngModel)]="trip.name" required autocomplete="off">
+    </div>
+
+    <div class="form-field">
+      <label for="trip-code">Code</label>
+      <input id="trip-code" name="code" [(ngModel)]="trip.code" required autocomplete="off">
+    </div>
+
+    <div class="form-field">
+      <label for="trip-length">Length (days)</label>
+      <input id="trip-length" type="number" min="1" name="length" [(ngModel)]="trip.length" required>
+    </div>
+
+    <div class="form-field">
+      <label for="trip-start">Start Date</label>
+      <input id="trip-start" type="date" name="start" [(ngModel)]="trip.start" required>
+    </div>
+
+    <div class="form-field">
+      <label for="trip-resort">Resort</label>
+      <input id="trip-resort" name="resort" [(ngModel)]="trip.resort" required autocomplete="organization">
+    </div>
+
+    <div class="form-field">
+      <label for="trip-price">Price Per Person</label>
+      <input id="trip-price" type="number" min="0" name="perPerson" [(ngModel)]="trip.perPerson" required>
+    </div>
+
+    <div class="form-field wide">
+      <label for="trip-image">Image Path</label>
+      <input id="trip-image" name="image" [(ngModel)]="trip.image" required autocomplete="off" placeholder="assets/images/reef1.jpg">
+    </div>
+
+    <div class="form-field wide">
+      <label for="trip-description">Description</label>
+      <textarea id="trip-description" name="description" [(ngModel)]="trip.description" required></textarea>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button class="secondary-button" type="button" routerLink="/trips">Cancel</button>
+    <button type="submit" [disabled]="isSaving()">
+      {{ isSaving() ? 'Saving...' : (isEditing ? 'Save Trip' : 'Add Trip') }}
+    </button>
+  </div>
+</form>

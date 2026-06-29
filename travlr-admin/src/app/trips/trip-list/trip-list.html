@@ -1,0 +1,32 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Trip Inventory</p>
+    <h1>{{ title }}</h1>
+    <p class="page-summary">Manage resort packages, dates, rates, and trip availability.</p>
+    <p class="trip-count" *ngIf="hasLoaded() && !errorMessage()">
+      {{ inventoryCount() }} {{ inventoryCount() === 1 ? 'package' : 'packages' }} in inventory
+    </p>
+  </div>
+
+  <button class="add-trip-button" type="button" (click)="addTrip()">
+    {{ canEdit ? 'Add Trip' : 'Log In to Add Trips' }}
+  </button>
+</header>
+
+<p *ngIf="errorMessage()" class="alert" role="alert">{{ errorMessage() }}</p>
+<p *ngIf="isLoading()" class="notice" aria-live="polite">Loading trips from MongoDB...</p>
+<p *ngIf="!canEdit" class="notice">Log in as an admin to add, edit, or delete trips.</p>
+<p *ngIf="hasLoaded() && !isLoading() && !errorMessage() && inventoryCount() === 0" class="empty-state">
+  No trips are currently available.
+</p>
+
+<section class="trip-grid" aria-label="Available trips" *ngIf="hasLoaded() && !errorMessage() && inventoryCount() > 0">
+  <app-trip-card
+    *ngFor="let trip of trips(); trackBy: trackByTripCode"
+    [trip]="trip"
+    [showActions]="canEdit"
+    (edit)="editTrip($event)"
+    (remove)="deleteTrip($event)"
+  >
+  </app-trip-card>
+</section>
